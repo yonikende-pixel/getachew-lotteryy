@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ጌታቸው ፍቃዱ እጣ | @GetachewuFikaduJirataBot</title>
+  <style>
+    :root {
+      --bg: #070c18;
+      --surface: #101828;
+      --surface-2: #19243b;
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --green: #10b981;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #121f3a 0%, var(--bg) 58%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 86px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 12, 24, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold), #ea580c);
+      color: #070c18;
+      font-weight: 900;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .brand span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge {
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 15px;
+    }
+
+    .warning-banner {
+      background: linear-gradient(90deg, rgba(239, 68, 68, 0.22), rgba(245, 158, 11, 0.14));
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .warning-banner h3 {
+      font-size: 14px;
+      color: #fca5a5;
+      margin-bottom: 3px;
+    }
+
+    .warning-banner p {
+      font-size: 12.5px;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    .notice-bar {
+      background: var(--surface);
+      border: 1px solid var(--gold-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: #fde68a;
+    }
+
+    .prize-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .prize-img-wrap {
+      position: relative;
+      height: 230px;
+      background: #0f172a;
+    }
+
+    .prize-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .prize-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(7, 12, 24, 0.88);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .prize-body {
+      padding: 16px;
+    }
+
+    .prize-body h2 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .prize-price {
+      font-size: 18px;
+      font-weight: 800;
+      color: #34d399;
+      margin-bottom: 8px;
+    }
+
+    .prize-desc {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 16px;
+      color: var(--gold);
+    }
+
+    .stat-box span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #070c18;
+      width: 100%;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #042f2e;
+      width: 100%;
+    }
+
+    .btn-red {
+      background: var(--red);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-dark {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 15px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+      gap: 7px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .ticket-num {
+      padding: 9px 4px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .ticket-num.selected {
+      background: var(--gold);
+      color: #070c18;
+      border-color: var(--gold);
+    }
+
+    .ticket-num.pending {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .ticket-num.locked {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.5);
+      cursor: not-allowed;
+    }
+
+    /* Selection summary box inside Buy Ticket page */
+    .selection-summary-card {
+      background: var(--surface-2);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 6px 0;
+      font-size: 13.5px;
+    }
+
+    .summary-row + .summary-row {
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .summary-label {
+      color: #cbd5e1;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .summary-value {
+      color: var(--gold);
+      font-weight: 800;
+      text-align: right;
+    }
+
+    .summary-birr {
+      color: #34d399;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    /* Compact bold inline warning between ticket selection and receipt form */
+    .inline-pay-strip {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .inline-pay-strip .bold-warn {
+      font-weight: 800;
+      color: #fca5a5;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .inline-pay-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      color: #f8fafc;
+      font-weight: 700;
+    }
+
+    .mini-copy-btn {
+      background: var(--gold);
+      color: #070c18;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Winner Card */
+    .winner-card {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(245, 158, 11, 0.08));
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 16px;
+      padding: 13px;
+      margin-bottom: 11px;
+    }
+
+    .winner-card img {
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #0f172a;
+    }
+
+    .winner-period-badge {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .my-ticket-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .status-chip {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .chip-approved {
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .chip-pending {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .chip-rejected {
+      background: rgba(239, 68, 68, 0.18);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .pay-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pay-card strong {
+      color: var(--gold);
+      font-size: 14px;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .pay-acc-num {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .pay-owner {
+      font-size: 12.5px;
+      color: #6ee7b7;
+      margin-top: 2px;
+    }
+
+    .copy-btn {
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .info-box {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .view {
+      display: none;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(7, 12, 24, 0.97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 2px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--gold);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    .admin-menu-vertical {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .admin-menu-item {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .admin-menu-item.active {
+      background: var(--gold);
+      color: #070c18;
+      border-color: var(--gold);
+    }
+
+    .admin-section {
+      display: none;
+    }
+
+    .admin-section.active {
+      display: block;
+    }
+
+    /* Grouped single box per user request in Admin (የአንድ ሰው ሁሉም እጣ በአንድ ሳጥን) */
+    .user-bundle-box {
+      background: var(--surface-2);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 11px;
+      font-size: 13px;
+    }
+
+    .bundle-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .bundle-tickets-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0;
+    }
+
+    .bundle-chip {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .locked-record {
+      background: var(--surface-2);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .order-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .order-actions button {
+      flex: 1;
+      padding: 9px;
+      border-radius: 9px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      place-items: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: grid;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar" onclick="handleHeaderTap()">
+    <div class="brand">
+      <div class="logo">GF</div>
+      <div>
+        <h1>ጌታቸው ፍቃዱ እጣ</h1>
+        <span>@GetachewuFikaduJirataBot</span>
+      </div>
+    </div>
+    <span class="badge">● ክፍት እጣ</span>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== 1. HOME ==================== -->
+    <section id="view-home" class="view active">
+      <div class="warning-banner">
+        <div style="font-size:20px;">⚠️</div>
+        <div>
+          <h3>ጥብቅ ማስጠንቀቂያ — ከአጭበርባሪዎች ይጠንቀቁ!</h3>
+          <p id="display-warning"></p>
+        </div>
+      </div>
+
+      <div class="notice-bar" id="display-notice"></div>
+
+      <div class="prize-card">
+        <div class="prize-img-wrap">
+          <img id="display-prize-img" src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=80" alt="የእጣ ሽልማት" />
+          <span class="prize-tag" id="display-prize-badge"></span>
+        </div>
+        <div class="prize-body">
+          <h2 id="display-prize-title"></h2>
+          <div class="prize-price" id="display-prize-price"></div>
+          <p class="prize-desc" id="display-prize-desc"></p>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <strong id="stat-total">500</strong>
+              <span>ጠቅላላ እጣ</span>
+            </div>
+            <div class="stat-box">
+              <strong id="stat-locked" style="color:#fca5a5;">0</strong>
+              <span>የተቆለፉ</span>
+            </div>
+            <div class="stat-box">
+              <strong id="stat-open" style="color:#34d399;">500</strong>
+              <span>ክፍት እጣዎች</span>
+            </div>
+          </div>
+
+          <button class="btn btn-gold" onclick="switchView('tickets')">🎟️ የእጣ ቁጥር ምረጥና ቁረጥ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. BUY TICKETS (እጣ ቁረጥ) ==================== -->
+    <section id="view-tickets" class="view">
+      <div class="panel">
+        <div class="panel-header">
+          <h3>🔢 የእጣ ቁጥሮችን ይምረጡ</h3>
+          <span style="font-size:12px;color:var(--muted);">ክፍት • የተመረጠ • የተቆለፈ (🔒)</span>
+        </div>
+
+        <div class="form-group">
+          <input type="number" id="search-ticket" placeholder="ቁጥር ይፈልጉ (ለምሳሌ 25)..." oninput="renderTicketGrid()" />
+        </div>
+
+        <div class="ticket-grid" id="ticket-grid"></div>
+      </div>
+
+      <div class="panel">
+        <!-- Selected Tickets Count & Selected Birr Amount right below selection -->
+        <div class="selection-summary-card">
+          <div class="summary-row">
+            <span class="summary-label">የመረጡት እጣ:</span>
+            <span class="summary-value" id="selected-tickets-display">ምንም አልተመረጠም (0 እጣ)</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">የመረጡት የብር ብዛት:</span>
+            <span class="summary-birr" id="selected-birr-display">0 ብር</span>
+          </div>
+        </div>
+
+        <!-- Compact bold payment & warning strip between selection and receipt upload -->
+        <div class="inline-pay-strip">
+          <span class="bold-warn">⚠️ ከዚህ አካውንት ውጭ አይክፈሉ፤ መጀመሪያ ስም (እድሜ አለም) አረጋግጠው ያስገቡ!</span>
+          <div class="inline-pay-line">
+            <span>ቴሌብር: 0928774805 (እድሜ አለም)</span>
+            <button type="button" class="mini-copy-btn" onclick="copyAccount('0928774805', this)">📋 ኮፒ</button>
+          </div>
+        </div>
+
+        <!-- Receipt & Buyer Form right below -->
+        <form id="booking-form">
+          <div class="form-group">
+            <label for="buyer-receipt">የክፍያ ደረሰኝ / Screenshot</label>
+            <input type="file" id="buyer-receipt" accept="image/*" />
+          </div>
+          <div class="form-group">
+            <label for="buyer-name">ሙሉ ስም</label>
+            <input type="text" id="buyer-name" placeholder="ሙሉ ስምዎን ያስገቡ" required />
+          </div>
+          <div class="form-group">
+            <label for="buyer-phone">ስልክ ቁጥር</label>
+            <input type="tel" id="buyer-phone" placeholder="09..." required />
+          </div>
+          <button type="submit" class="btn btn-green">✅ ምዝገባውን ላክ</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MY TICKETS (የኔ እጣ) ==================== -->
+    <section id="view-mytickets" class="view">
+      <div class="panel">
+        <div class="panel-header">
+          <h3>🎫 የኔ እጣ (Accept የተባሉ እና የተቆረጡ)</h3>
+        </div>
+        <div class="form-group">
+          <input type="tel" id="filter-my-phone" placeholder="በስልክ ቁጥርዎ ለመፈለግ (09...) ይጻፉ..." oninput="renderMyTickets()" />
+        </div>
+        <div id="my-tickets-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. WINNERS (አሸናፊዎች) ==================== -->
+    <section id="view-winners" class="view">
+      <div class="panel">
+        <div class="panel-header">
+          <h3>🏆 የሳምንቱ እና የወሩ አሸናፊዎች</h3>
+        </div>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">
+          በዚህ ሳምንት እና በዚህ ወር ውስጥ ያሸነፉ ባለዕድሎች ፎቶ እና ያሸነፉበት የእጣ ቁጥር፦
+        </p>
+        <div id="full-winners-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PAYMENT (ክፍያ) ==================== -->
+    <section id="view-payment" class="view">
+      <div class="panel">
+        <h3 style="margin-bottom:6px;">💳 ኦፊሴላዊ የክፍያ አካውንቶች</h3>
+        <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">
+          አካውንት ቁጥሩን ለመቅዳት <strong>📋 ኮፒ አድርግ</strong> የሚለውን ቁልፍ ይጫኑ።
+        </p>
+
+        <div class="pay-card">
+          <div>
+            <strong>📱 ቴሌብር (Telebirr)</strong>
+            <div class="pay-acc-num">0928774805</div>
+            <div class="pay-owner">የሚተላለፍበት ስም: <strong>እድሜ አለም</strong></div>
+          </div>
+          <button class="copy-btn" onclick="copyAccount('0928774805', this)">📋 ኮፒ አድርግ</button>
+        </div>
+
+        <div class="pay-card">
+          <div>
+            <strong>🏦 የኢትዮጵያ ንግድ ባንክ (CBE)</strong>
+            <div class="pay-acc-num">1000711655925</div>
+            <div class="pay-owner">ስም: <strong>ጌታቸው ፍቃዱ</strong></div>
+          </div>
+          <button class="copy-btn" onclick="copyAccount('1000711655925', this)">📋 ኮፒ አድርግ</button>
+        </div>
+
+        <div class="pay-card">
+          <div>
+            <strong>🏦 አቢሲኒያ ባንክ (Bank of Abyssinia)</strong>
+            <div class="pay-acc-num">199705512</div>
+            <div class="pay-owner">ስም: <strong>ጌታቸው ፍቃዱ</strong></div>
+          </div>
+          <button class="copy-btn" onclick="copyAccount('199705512', this)">📋 ኮፒ አድርግ</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. ADMIN PANEL ==================== -->
+    <section id="view-admin" class="view">
+      <div class="panel" style="border-color:var(--gold);">
+        <div class="panel-header">
+          <h3>🔐 የአድሚን መቆጣጠሪያ</h3>
+          <button class="btn btn-dark" style="padding:6px 10px;font-size:12px;" onclick="switchView('home')">ውጣ</button>
+        </div>
+
+        <div class="admin-menu-vertical">
+          <button class="admin-menu-item active" onclick="switchAdminSection('draw', this)">
+            <span>1. 🚗 የእጣ ብዛት፣ የብር መጠን እና አዲስ ዙር</span>
+            <span>▾</span>
+          </button>
+          <button class="admin-menu-item" onclick="switchAdminSection('prize', this)">
+            <span>2. 🖼️ የመኪና / ባጃጅ / ሽልማት ፎቶ እና ዝርዝር</span>
+            <span>▾</span>
+          </button>
+          <button class="admin-menu-item" onclick="switchAdminSection('winner', this)">
+            <span>3. 🏆 የሳምንቱ / የወሩ አሸናፊ መመዝገቢያ</span>
+            <span>▾</span>
+          </button>
+          <button class="admin-menu-item" onclick="switchAdminSection('alerts', this)">
+            <span>4. ⚠️ ማስጠንቀቂያ እና ኖቲፊኬሽን</span>
+            <span>▾</span>
+          </button>
+        </div>
+
+        <!-- Section 1 -->
+        <div id="admin-sec-draw" class="admin-section active">
+          <div class="info-box">
+            <div class="form-group">
+              <label for="admin-total-tickets">ጠቅላላ የእጣ ቁጥሮች ብዛት (ለምሳሌ 500 ወይም 1000)</label>
+              <input type="number" id="admin-total-tickets" min="10" max="5000" />
+            </div>
+            <div class="form-group">
+              <label for="admin-unit-price">የአንድ እጣ ዋጋ በብር (ለምሳሌ 500 ወይም 400)</label>
+              <input type="number" id="admin-unit-price" min="1" />
+            </div>
+            <button class="btn btn-gold" onclick="saveDrawConfig()">💾 የእጣ ብዛት እና የብር መጠን አዘምን</button>
+          </div>
+
+          <!-- Grouped single box per user request -->
+          <h4 style="margin:14px 0 8px;">📥 የደንበኞች ጥያቄዎች (በአንድ ሳጥን የተሰበሰቡ)</h4>
+          <div id="admin-pending-orders"></div>
+
+          <!-- Private Ticket Locking by Number & Phone -->
+          <div class="info-box" style="margin-top:14px;border:1px solid rgba(245,158,11,0.35);">
+            <h4 style="margin-bottom:8px;color:var(--gold);">🔒 የተቆረጡ ትኬቶችን በቁጥር እና በስልክ ፕራይቬት መቆለፊያ</h4>
+            <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+              የእጣ ቁጥሩን እና የገዢውን ስልክ ቁጥር ጽፈው <strong>ራይት</strong> ሲሉ ቁጥሩ ይቆለፋል፤ አዲስ እጣ (ለምሳሌ ሞተር) እስኪወጣ ድረስ ተቆልፎ ይቆያል።
+            </p>
+            <div class="form-group">
+              <label for="lock-ticket-num">የእጣ ቁጥር</label>
+              <input type="number" id="lock-ticket-num" min="1" placeholder="ቁጥር ያስገቡ..." />
+            </div>
+            <div class="form-group">
+              <label for="lock-buyer-phone">የገዢው ስልክ ቁጥር</label>
+              <input type="tel" id="lock-buyer-phone" placeholder="09..." />
+            </div>
+            <button class="btn btn-green" onclick="confirmAndLockTicket()">✅ ራይት — ቁጥሩን ቆልፍ</button>
+          </div>
+
+          <h4 style="margin:12px 0 8px;">🔐 የተቆለፉ የእጣ ቁጥሮች ዝርዝር</h4>
+          <div id="admin-locked-list"></div>
+
+          <div class="info-box" style="margin-top:16px;border:1px solid rgba(239,68,68,0.4);">
+            <h4 style="margin-bottom:6px;color:#fca5a5;">🆕 አዲስ እጣ ማውጫ (New Draw)</h4>
+            <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">
+              የአሁኑ እጣ (መኪና) ሲጠናቀቅ እና ሌላኛ አዲስ እጣ (ለምሳሌ ሞተር) ሲወጣ ብቻ ይህንን ይጫኑ።
+            </p>
+            <button class="btn btn-red" onclick="startNewDraw()">🔄 አዲስ እጣ ጀምር (የቆዩ ቁጥሮችን ክፈት)</button>
+          </div>
+        </div>
+
+        <!-- Section 2 -->
+        <div id="admin-sec-prize" class="admin-section">
+          <div class="form-group">
+            <label>የሽልማት መለያ (Badge)</label>
+            <input type="text" id="admin-prize-badge" />
+          </div>
+          <div class="form-group">
+            <label>የሚቆረጠው እጣ ርዕስ (መኪና / ባጃጅ / ሞተር)</label>
+            <input type="text" id="admin-prize-title" />
+          </div>
+          <div class="form-group">
+            <label>ዝርዝር መግለጫ</label>
+            <textarea id="admin-prize-desc" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label>የሚቆረጠው እጣ ፎቶ ይምረጡ</label>
+            <input type="file" id="admin-prize-file" accept="image/*" />
+          </div>
+          <button class="btn btn-green" onclick="savePrizeDetails()">💾 የሽልማት መረጃ አስቀምጥ</button>
+        </div>
+
+        <!-- Section 3 -->
+        <div id="admin-sec-winner" class="admin-section">
+          <div class="form-group">
+            <label>የአሸናፊነት ጊዜ (በዚህ ሳምንት / በዚህ ወር)</label>
+            <select id="admin-winner-period">
+              <option value="የዚህ ሳምንት አሸናፊ">የዚህ ሳምንት አሸናፊ</option>
+              <option value="የዚህ ወር አሸናፊ">የዚህ ወር አሸናፊ</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>የአሸናፊው ስም</label>
+            <input type="text" id="admin-winner-name" placeholder="ሙሉ ስም..." />
+          </div>
+          <div class="form-group">
+            <label>የአሸናፊው ስልክ ቁጥር</label>
+            <input type="tel" id="admin-winner-phone" placeholder="09..." />
+          </div>
+          <div class="form-group">
+            <label>ያሸነፈበት የእጣ ቁጥር እና ሽልማት</label>
+            <input type="text" id="admin-winner-ticket" placeholder="ለምሳሌ፡ እጣ ቁጥር #45 — የመኪና አሸናፊ" />
+          </div>
+          <div class="form-group">
+            <label>የአሸናፊው ፎቶ</label>
+            <input type="file" id="admin-winner-photo" accept="image/*" />
+          </div>
+          <button class="btn btn-gold" onclick="publishWinner()">🏆 አሸናፊውን መዝግብ</button>
+        </div>
+
+        <!-- Section 4 -->
+        <div id="admin-sec-alerts" class="admin-section">
+          <div class="form-group">
+            <label>ከአጭበርባሪዎች ማስጠንቀቂያ</label>
+            <textarea id="admin-warning-text" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label>ኖቲፊኬሽን / ማስታወቂያ</label>
+            <input type="text" id="admin-notice-text" />
+          </div>
+          <button class="btn btn-green" onclick="saveAlertsConfig()">💾 ማስጠንቀቂያ እና ኖቲፊኬሽን አስቀምጥ</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-view="home" onclick="switchView('home')">
+      <span>🏠</span>
+      <span>መነሻ</span>
+    </button>
+    <button class="nav-item" data-view="tickets" onclick="switchView('tickets')">
+      <span>🎟️</span>
+      <span>እጣ ቁረጥ</span>
+    </button>
+    <button class="nav-item" data-view="mytickets" onclick="switchView('mytickets')">
+      <span>🎫</span>
+      <span>የኔ እጣ</span>
+    </button>
+    <button class="nav-item" data-view="winners" onclick="switchView('winners')">
+      <span>🏆</span>
+      <span>አሸናፊዎች</span>
+    </button>
+    <button class="nav-item" data-view="payment" onclick="switchView('payment')">
+      <span>💳</span>
+      <span>ክፍያ</span>
+    </button>
+  </nav>
+
+  <div class="modal-backdrop" id="admin-modal">
+    <div class="modal-box">
+      <h3 style="color:var(--gold);margin-bottom:6px;">🔐 የአድሚን ፓስዎርድ</h3>
+      <p style="font-size:12.5px;color:var(--muted);margin-bottom:12px;">
+        ወደ አድሚን ገጽ ለመግባት ፓስዎርድ ያስገቡ፦
+      </p>
+      <div class="form-group">
+        <input type="password" id="admin-pass-input" placeholder="ፓስዎርድ ያስገቡ..." />
+      </div>
+      <p id="admin-pass-error" style="color:#fca5a5;font-size:12px;margin-bottom:10px;display:none;">
+        ❌ የተሳሳተ ፓስዎርድ ነው!
+      </p>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-dark" style="flex:1;" onclick="closeAdminModal()">ዝጋ</button>
+        <button class="btn btn-gold" style="flex:1;" onclick="checkAdminPassword()">ግባ</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PASS = "0946161962";
+    const STORAGE_KEY = "gf_raffle_bundle_box_v5";
+
+    let state = {
+      totalTickets: 500,
+      unitPrice: 500,
+      prizeBadge: "🚗 ልዩ የመኪና እጣ",
+      prizeTitle: "የመኪና ልዩ እጣ (Toyota / Suzuki)",
+      prizeDesc: "የሚወዱትን የእጣ ቁጥር ይምረጡና ይቁረጡ። Accept የተባሉ እና የተቆለፉ ቁጥሮች አዲስ እጣ እስኪወጣ ድረስ ተቆልፈው ይቆያሉ።",
+      prizeImg: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1000&q=80",
+      warningText: "ክፍያ የሚፈጸመው በቴሌብር 0928774805 (እድሜ አለም) እና በጌታቸው ፍቃዱ ኦፊሴላዊ አካውንቶች ብቻ ነው። ከአጭበርባሪዎች በጥብቅ ይጠንቀቁ!",
+      noticeText: "📢 አዲስ ማስታወቂያ፦ የመኪና እጣ ሽያጭ ክፍት ነው! የሚፈልጉትን ቁጥር አሁኑኑ ይምረጡ።",
+      orders: [],
+      lockedTickets: {},
+      winners: [
+        {
+          period: "የዚህ ወር አሸናፊ",
+          name: "አቶ ዳዊት ተስፋዬ",
+          phone: "0911****84",
+          ticketInfo: "እጣ ቁጥር #089 — የባጃጅ አሸናፊ",
+          photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80"
+        }
+      ]
+    };
+
+    let selectedTickets = [];
+    let taps = 0;
+    let tapTimeout = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function copyAccount(text, btn) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(text);
+      } else {
+        const temp = document.createElement("input");
+        temp.value = text;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+      }
+      const oldText = btn.textContent;
+      btn.textContent = "✅ ተቀድቷል!";
+      setTimeout(() => (btn.textContent = oldText), 1800);
+    }
+
+    function handleHeaderTap() {
+      taps++;
+      clearTimeout(tapTimeout);
+      if (taps >= 5) {
+        taps = 0;
+        document.getElementById("admin-pass-input").value = "";
+        document.getElementById("admin-pass-error").style.display = "none";
+        document.getElementById("admin-modal").classList.add("open");
+        return;
+      }
+      tapTimeout = setTimeout(() => (taps = 0), 1800);
+    }
+
+    function closeAdminModal() {
+      document.getElementById("admin-modal").classList.remove("open");
+    }
+
+    function checkAdminPassword() {
+      const entered = document.getElementById("admin-pass-input").value.trim();
+      if (entered === ADMIN_PASS) {
+        closeAdminModal();
+        fillAdminInputs();
+        switchView("admin");
+      } else {
+        document.getElementById("admin-pass-error").style.display = "block";
+      }
+    }
+
+    function switchView(name) {
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      document.getElementById("view-" + name).classList.add("active");
+      document.querySelectorAll(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.view === name));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchAdminSection(sec, btn) {
+      document.querySelectorAll(".admin-section").forEach((s) => s.classList.remove("active"));
+      document.querySelectorAll(".admin-menu-item").forEach((b) => b.classList.remove("active"));
+      document.getElementById("admin-sec-" + sec).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function renderAll() {
+      document.getElementById("display-warning").textContent = state.warningText;
+      document.getElementById("display-notice").textContent = state.noticeText;
+      document.getElementById("display-prize-badge").textContent = state.prizeBadge;
+      document.getElementById("display-prize-title").textContent = state.prizeTitle;
+      document.getElementById("display-prize-price").textContent = `${Number(state.unitPrice).toLocaleString()} ብር / በአንድ እጣ`;
+      document.getElementById("display-prize-desc").textContent = state.prizeDesc;
+      document.getElementById("display-prize-img").src = state.prizeImg;
+
+      const lockedCount = Object.keys(state.lockedTickets).filter((n) => Number(n) <= state.totalTickets).length;
+      const openCount = Math.max(0, state.totalTickets - lockedCount);
+
+      document.getElementById("stat-total").textContent = state.totalTickets;
+      document.getElementById("stat-locked").textContent = lockedCount;
+      document.getElementById("stat-open").textContent = openCount;
+
+      renderTicketGrid();
+      updateSummary();
+      renderMyTickets();
+      renderWinners();
+      renderAdminLists();
+    }
+
+    function renderTicketGrid() {
+      const grid = document.getElementById("ticket-grid");
+      const query = document.getElementById("search-ticket").value.trim();
+      const pendingSet = new Set(state.orders.filter((o) => o.status === "pending").flatMap((o) => o.tickets));
+
+      let html = "";
+      for (let i = 1; i <= state.totalTickets; i++) {
+        if (query && !String(i).includes(query)) continue;
+
+        let cls = "ticket-num";
+        let label = `#${i}`;
+
+        if (state.lockedTickets[i]) {
+          cls += " locked";
+          label = `🔒${i}`;
+        } else if (pendingSet.has(i)) {
+          cls += " pending";
+        } else if (selectedTickets.includes(i)) {
+          cls += " selected";
+        }
+
+        html += `<div class="${cls}" onclick="onTicketClick(${i})">${label}</div>`;
+      }
+      grid.innerHTML = html || `<p style="color:var(--muted);font-size:13px;">ቁጥር አልተገኘም።</p>`;
+    }
+
+    function onTicketClick(num) {
+      if (state.lockedTickets[num]) {
+        alert(`🔒 እጣ ቁጥር #${num} ተቆልፏል (ተቆርጧል)። አዲስ ዙር እጣ እስኪወጣ ድረስ ዝግ ነው።`);
+        return;
+      }
+      if (selectedTickets.includes(num)) {
+        selectedTickets = selectedTickets.filter((x) => x !== num);
+      } else {
+        selectedTickets.push(num);
+        selectedTickets.sort((a, b) => a - b);
+      }
+      renderTicketGrid();
+      updateSummary();
+    }
+
+    function updateSummary() {
+      const count = selectedTickets.length;
+      const total = count * Number(state.unitPrice);
+
+      const ticketLabel = count
+        ? `${selectedTickets.map((x) => "እጣ #" + x).join("፣ ")} (${count} እጣ)`
+        : "ምንም አልተመረጠም (0 እጣ)";
+
+      document.getElementById("selected-tickets-display").textContent = ticketLabel;
+      document.getElementById("selected-birr-display").textContent = `${total.toLocaleString()} ብር`;
+    }
+
+    document.getElementById("booking-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (selectedTickets.length === 0) {
+        alert("እባክዎ መጀመሪያ የእጣ ቁጥር ይምረጡ!");
+        return;
+      }
+      const name = document.getElementById("buyer-name").value.trim();
+      const phone = document.getElementById("buyer-phone").value.trim();
+
+      state.orders.unshift({
+        id: Date.now(),
+        name,
+        phone,
+        tickets: [...selectedTickets],
+        total: selectedTickets.length * Number(state.unitPrice),
+        status: "pending"
+      });
+
+      selectedTickets = [];
+      saveState();
+      renderAll();
+      this.reset();
+      alert("✅ ምዝገባዎ ተልኳል! አድሚኑ Accept ሲያደርገው 'የኔ እጣ' ገጽ ላይ ይጸድቃል።");
+      switchView("mytickets");
+    });
+
+    function renderMyTickets() {
+      const box = document.getElementById("my-tickets-list");
+      const phoneFilter = document.getElementById("filter-my-phone").value.trim();
+
+      const filtered = state.orders.filter((o) => !phoneFilter || o.phone.includes(phoneFilter));
+
+      if (filtered.length === 0) {
+        box.innerHTML = `<p style="color:var(--muted);font-size:13px;">ገና የተቆረጠ እጣ የለም። እጣ ሲቆርጡ እና Accept ሲባል እዚህ ይታያል።</p>`;
+        return;
+      }
+
+      box.innerHTML = filtered
+        .map((o) => {
+          let chipHtml = `<span class="status-chip chip-pending">⏳ በመጠባበቅ ላይ</span>`;
+          if (o.status === "approved") {
+            chipHtml = `<span class="status-chip chip-approved">✅ Accept ተብሏል (ጸድቋልና ተቆልፏል)</span>`;
+          } else if (o.status === "rejected") {
+            chipHtml = `<span class="status-chip chip-rejected">❌ ውድቅ ተደርጓል</span>`;
+          }
+
+          return `
+            <div class="my-ticket-card">
+              <strong>${o.name}</strong> • 📞 ${o.phone}<br />
+              የእጣ ቁጥሮች: <strong style="color:var(--gold);">${o.tickets.map((n) => "እጣ #" + n).join("፣ ")}</strong> (${o.tickets.length} እጣ)<br />
+              ጠቅላላ ክፍያ: <strong style="color:#34d399;">${o.total.toLocaleString()} ብር</strong><br />
+              ${chipHtml}
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAdminLists() {
+      const pendingBox = document.getElementById("admin-pending-orders");
+      const pending = state.orders.filter((o) => o.status === "pending");
+
+      if (pending.length === 0) {
+        pendingBox.innerHTML = `<p style="color:var(--muted);font-size:12.5px;">በመጠባበቅ ላይ ያለ ምዝገባ የለም።</p>`;
+      } else {
+        // Each user submission is rendered inside ONE single card box with all their tickets together
+        pendingBox.innerHTML = pending
+          .map((o) => {
+            const ticketChips = o.tickets
+              .map((num) => `<span class="bundle-chip">እጣ ቁጥር #${num}</span>`)
+              .join("");
+
+            return `
+              <div class="user-bundle-box">
+                <div class="bundle-header">
+                  <div>
+                    <strong>👤 ${o.name}</strong> • 📞 <strong>${o.phone}</strong>
+                  </div>
+                  <span style="color:#34d399;font-weight:800;">${o.total.toLocaleString()} ብር</span>
+                </div>
+                <div style="font-size:12px;color:var(--muted);">የተቆረጡ እጣዎች (${o.tickets.length} እጣ):</div>
+                <div class="bundle-tickets-wrap">${ticketChips}</div>
+                <div class="order-actions">
+                  <button style="background:var(--green);color:#042f2e;" onclick="approveOrder(${o.id})">✅ ሁሉንም Accept & ቆልፍ</button>
+                  <button style="background:var(--red);color:#fff;" onclick="rejectOrder(${o.id})">❌ ውድቅ አድርግ</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      const lockedBox = document.getElementById("admin-locked-list");
+      const entries = Object.entries(state.lockedTickets);
+      if (entries.length === 0) {
+        lockedBox.innerHTML = `<p style="color:var(--muted);font-size:12.5px;">ገና የተቆለፈ የእጣ ቁጥር የለም።</p>`;
+      } else {
+        lockedBox.innerHTML = entries
+          .map(
+            ([num, info]) => `
+            <div class="locked-record">
+              <div>
+                <strong>🔒 እጣ ቁጥር #${num}</strong> — 📞 ${info.phone}
+                ${info.name ? `<span style="color:var(--muted);">(${info.name})</span>` : ""}
+              </div>
+              <span style="color:#fca5a5;font-size:11.5px;font-weight:700;">ተቆልፏል</span>
+            </div>
+          `
+          )
+          .join("");
+      }
+    }
+
+    function approveOrder(orderId) {
+      const order = state.orders.find((o) => o.id === orderId);
+      if (!order) return;
+
+      const numsLabel = order.tickets.map((n) => "እጣ #" + n).join("፣ ");
+      const ok = confirm(
+        `ትክክል ነህ? ሹር ነህ ይቆለፍ?\n${numsLabel} በስልክ ${order.phone} ተቆርጧል ተብለው ይቆለፋሉ፤ አዲስ እጣ እስኪወጣ ድረስ ተቆልፈው ይቆያሉ።`
+      );
+      if (!ok) return;
+
+      order.status = "approved";
+      for (const n of order.tickets) {
+        state.lockedTickets[n] = { phone: order.phone, name: order.name };
+      }
+      saveState();
+      renderAll();
+    }
+
+    function rejectOrder(orderId) {
+      const order = state.orders.find((o) => o.id === orderId);
+      if (!order) return;
+      order.status = "rejected";
+      saveState();
+      renderAll();
+    }
+
+    function confirmAndLockTicket() {
+      const num = Number(document.getElementById("lock-ticket-num").value);
+      const phone = document.getElementById("lock-buyer-phone").value.trim();
+
+      if (!num || num < 1 || num > state.totalTickets) {
+        alert(`እባክዎ ከ 1 እስከ ${state.totalTickets} ያለ ትክክለኛ የእጣ ቁጥር ያስገቡ!`);
+        return;
+      }
+      if (!phone) {
+        alert("እባክዎ የገዢውን ስልክ ቁጥር ያስገቡ!");
+        return;
+      }
+
+      const ok = confirm(
+        `ትክክል ነህ? ሹር ነህ ይቆለፍ?\nቁጥር #${num} (ስልክ: ${phone}) ተቆርጧል ተብሎ ይቆለፋል፤ ሌላኛ አዲስ እጣ እስኪወጣ ድረስ ተቆልፎ ይቆያል!`
+      );
+      if (!ok) return;
+
+      state.lockedTickets[num] = { phone, name: "የግል መዝገብ" };
+      state.orders.unshift({
+        id: Date.now(),
+        name: "የግል ተመዝጋቢ",
+        phone,
+        tickets: [num],
+        total: Number(state.unitPrice),
+        status: "approved"
+      });
+
+      document.getElementById("lock-ticket-num").value = "";
+      document.getElementById("lock-buyer-phone").value = "";
+      saveState();
+      renderAll();
+      alert(`🔒 ቁጥር #${num} (ስልክ: ${phone}) ተቆርጦ ተቆልፏል!`);
+    }
+
+    function startNewDraw() {
+      const ok = confirm(
+        "አዲስ ዙር እጣ (ለምሳሌ ሞተር) መጀመር እርግጠኛ ነህ?\n" +
+        "ይህ ቁልፍ የቀድሞውን ዙር የተቆለፉ ቁጥሮች ለአዲሱ እጣ ይከፍታል።"
+      );
+      if (!ok) return;
+
+      state.lockedTickets = {};
+      state.orders = [];
+      selectedTickets = [];
+      saveState();
+      renderAll();
+      alert("🆕 አዲስ እጣ ተጀምሯል! ቁጥሮች ክፍት ሆነዋል።");
+    }
+
+    function saveDrawConfig() {
+      const t = Number(document.getElementById("admin-total-tickets").value);
+      const p = Number(document.getElementById("admin-unit-price").value);
+      if (t >= 10 && t <= 5000) state.totalTickets = t;
+      if (p > 0) state.unitPrice = p;
+      saveState();
+      renderAll();
+      alert("✅ የእጣ ብዛት እና የብር መጠን ተዘምኗል!");
+    }
+
+    function readFile(input, cb) {
+      const file = input.files && input.files[0];
+      if (!file) return cb(null);
+      const reader = new FileReader();
+      reader.onload = (ev) => cb(ev.target.result);
+      reader.readAsDataURL(file);
+    }
+
+    function savePrizeDetails() {
+      state.prizeBadge = document.getElementById("admin-prize-badge").value.trim();
+      state.prizeTitle = document.getElementById("admin-prize-title").value.trim();
+      state.prizeDesc = document.getElementById("admin-prize-desc").value.trim();
+      readFile(document.getElementById("admin-prize-file"), (img) => {
+        if (img) state.prizeImg = img;
+        saveState();
+        renderAll();
+        alert("✅ የሽልማት ፎቶ እና መረጃ ተቀምጧል!");
+      });
+    }
+
+    function publishWinner() {
+      const period = document.getElementById("admin-winner-period").value;
+      const name = document.getElementById("admin-winner-name").value.trim();
+      const phone = document.getElementById("admin-winner-phone").value.trim();
+      const ticketInfo = document.getElementById("admin-winner-ticket").value.trim();
+      if (!name || !ticketInfo) {
+        alert("እባክዎ የአሸናፊውን ስም እና የእጣ ቁጥር ያስገቡ!");
+        return;
+      }
+      readFile(document.getElementById("admin-winner-photo"), (img) => {
+        state.winners.unshift({
+          period,
+          name,
+          phone: phone || "—",
+          ticketInfo,
+          photo: img || "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=300&q=80"
+        });
+        document.getElementById("admin-winner-name").value = "";
+        document.getElementById("admin-winner-phone").value = "";
+        document.getElementById("admin-winner-ticket").value = "";
+        saveState();
+        renderAll();
+        alert("🏆 አሸናፊው በ 'አሸናፊዎች' ገጽ ላይ ተለጥፏል!");
+      });
+    }
+
+    function saveAlertsConfig() {
+      state.warningText = document.getElementById("admin-warning-text").value.trim();
+      state.noticeText = document.getElementById("admin-notice-text").value.trim();
+      saveState();
+      renderAll();
+      alert("✅ ማስጠንቀቂያ እና ኖቲፊኬሽን ተቀምጧል!");
+    }
+
+    function renderWinners() {
+      const html = state.winners
+        .map(
+          (w) => `
+          <div class="winner-card">
+            <img src="${w.photo}" alt="${w.name}" />
+            <div>
+              <span class="winner-period-badge">${w.period || "አሸናፊ"}</span>
+              <h4 style="color:#6ee7b7;font-size:15px;">🏆 ${w.name}</h4>
+              <p style="font-size:12.5px;color:#e2e8f0;">📞 ${w.phone}</p>
+              <p style="font-size:12.5px;color:#cbd5e1;">🎟️ ${w.ticketInfo}</p>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+      document.getElementById("full-winners-list").innerHTML =
+        html || `<p style="color:var(--muted);font-size:13px;">ገና የተመዘገበ አሸናፊ የለም።</p>`;
+    }
+
+    function fillAdminInputs() {
+      document.getElementById("admin-total-tickets").value = state.totalTickets;
+      document.getElementById("admin-unit-price").value = state.unitPrice;
+      document.getElementById("admin-prize-badge").value = state.prizeBadge;
+      document.getElementById("admin-prize-title").value = state.prizeTitle;
+      document.getElementById("admin-prize-desc").value = state.prizeDesc;
+      document.getElementById("admin-warning-text").value = state.warningText;
+      document.getElementById("admin-notice-text").value = state.noticeText;
+    }
+
+    loadState();
+    renderAll();
+  </script>
+</body>
+</html>
